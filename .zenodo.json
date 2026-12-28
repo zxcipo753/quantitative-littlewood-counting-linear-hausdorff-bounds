@@ -1,0 +1,39 @@
+{
+  "title": "Quantitative Littlewood counting and linear Hausdorff bounds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For real α and β, we count the integers 1 ≤ q ≤ N satisfying q‖qα‖‖qβ‖ &lt; ε, with distance to the nearest integer. After division by 2ε(log N)², the lower limit is at least 139d/260 outside a set of first coordinates of zero Hausdorff d-measure for 0 &lt; d ≤ 1, uniformly over partners chosen at each N. For real pairs the lower bound is d/2 for 0 &lt; d ≤ 2, with a Hausdorff d-null exceptional set in the plane. Both statements use a common expanding range of thresholds with a computable modulus. The construction gives no practical rate of decay and leaves the universal Littlewood conjecture open.</p>",
+  "keywords": [
+    "Diophantine approximation",
+    "Littlewood conjecture",
+    "Hausdorff dimension",
+    "entropy",
+    "continued fractions"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/quantitative-littlewood-counting-linear-hausdorff-bounds",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

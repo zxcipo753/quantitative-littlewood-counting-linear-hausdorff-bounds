@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+type: dataset
+message: "Please cite this release when using the preprint or its accompanying finite calculations."
+title: "Quantitative Littlewood counting and linear Hausdorff bounds"
+authors:
+  - given-names: "Peiwei"
+    family-names: "Wu"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - given-names: "Qian"
+    family-names: "Peng"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://github.com/zxcipo753/quantitative-littlewood-counting-linear-hausdorff-bounds"
+repository-code: "https://github.com/zxcipo753/quantitative-littlewood-counting-linear-hausdorff-bounds"
+abstract: >-
+  The preprint gives lower fractions of 139d/260 for first coordinates
+  with a freely varying partner (0 < d <= 1) and d/2 for real pairs
+  (0 < d <= 2), each outside a set of zero Hausdorff d-measure.
+  The accompanying program reproduces finite checks and two rational
+  calculations for a separate continued-fraction estimate.
+keywords:
+  - Diophantine approximation
+  - Littlewood conjecture
+  - Hausdorff dimension
+  - entropy
+  - continued fractions

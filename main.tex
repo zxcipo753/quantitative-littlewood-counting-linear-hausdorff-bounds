@@ -1,0 +1,1420 @@
+\documentclass[11pt,twoside,a4paper]{article}
+\usepackage[width=157mm,height=237mm,centering,headheight=14pt,headsep=16pt,
+            footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{22,43,65}
+\usepackage[colorlinks=true,allcolors=linkink,allbordercolors=linkink,hyperfootnotes=false,
+            bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={Quantitative Littlewood counting and linear Hausdorff bounds},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Multiplicative Diophantine approximation in two real variables},
+  pdfkeywords={Littlewood conjecture, Hausdorff dimension, diagonal actions, entropy}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Quantitative Littlewood counting}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dx}{\dim_{\mathrm H}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\nn}[1]{\lVert#1\rVert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\cl}[1]{\lceil#1\rceil}
+\newcommand{\SL}{\mathrm{SL}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+
+\title{Quantitative Littlewood counting\\and linear Hausdorff bounds}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. E-mail: qianpeng@student.unimelb.edu.au}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We count the integers $1\le q\le N$ for which
+$q\nn{q\alpha}\nn{q\beta}<\eps$, with $\alpha,\beta$ real.
+After division by $2\eps(\log N)^2$, the lower limit is at least
+$139d/260$ outside a set of first coordinates of zero Hausdorff
+$d$-measure, for $0<d\le1$, even when the partner $\beta$ is chosen
+anew at each $N$. For pairs the corresponding bound is $d/2$ for
+$0<d\le2$. Both bounds hold uniformly over a common expanding range
+of thresholds. The proof recovers joint dyadic prefixes from the two
+ends of a diagonal orbit segment and compares three entropy estimates
+for one probability measure. The threshold range has a computable
+modulus, with no practical rate obtained here.
+\end{abstract}
+
+\section{The counting problem}\label{sec:intro}
+
+For $z=(\alpha,\beta)\in\R^2$ and $\nn{x}=\dist(x,\Z)$, put
+\[
+ P_z(q)=q\nn{q\alpha}\nn{q\beta},\qquad
+ C_\eps(N,z)=\#\{q\in\Z:1\le q\le N,\ P_z(q)<\eps\}.
+\]
+For integers $N\ge2$ and $\eps>0$ write
+\[
+ R_\eps(N,z)=\frac{C_\eps(N,z)}{2\eps(\log N)^2}.
+\]
+Here $\log$ denotes the natural logarithm. The denominator is the leading
+term of the mean count for a fixed threshold. We study two lower limits.
+For a positive function $\psi\le1$, set $I(N)=[\psi(N),\psi(N)^{-1}]$ and
+\[
+ \begin{aligned}
+ L_1(\alpha)&=\liminf_{N\to\infty}\ 
+    \inf_{\beta\in\R,\,\eps\in I(N)}R_\eps(N,(\alpha,\beta)),\\
+ L(z)&=\liminf_{N\to\infty}\ \inf_{\eps\in I(N)}R_\eps(N,z).
+ \end{aligned}
+\]
+
+\begin{theorem}\label{thm:main}
+There is a computable nonincreasing rational sequence $\psi(N)\to0$
+with a computable modulus of convergence such that
+\[
+ \begin{aligned}
+ \HH^d\{\alpha\in\R:L_1(\alpha)<139d/260\}&=0 &&(0<d\le1),\\
+ \HH^d\{z\in\R^2:L(z)<d/2\}&=0 &&(0<d\le2).
+ \end{aligned}
+\]
+The same sequence, given in \eqref{eq:psi}, works for every $d$.
+\end{theorem}
+
+In particular, for almost every $\alpha$, the lower fraction is at
+least $139/260$ uniformly in the second coordinate. Both infima in
+$L_1$ precede the lower limit. Thus the partner and threshold may depend
+on $N$, and every fixed positive threshold is covered simultaneously.
+The constant measures a fraction of the mean count. The power of the
+logarithm remains two.
+
+\begin{corollary}\label{cor:dim}
+For every $\lambda\ge0$,
+\[
+ \dx\{\alpha:L_1(\alpha)\le\lambda\}\le\min\{1,260\lambda/139\},
+ \qquad
+ \dx\{z:L(z)\le\lambda\}\le\min\{2,2\lambda\}.
+\]
+In either parameter space the lower fraction is positive outside a set
+of Hausdorff dimension zero.
+\end{corollary}
+\begin{proof}
+Take $d$ just above the indicated linear bound whenever that bound is
+below the ambient dimension. For positivity take $\lambda=0$.
+\end{proof}
+
+\subsection{Context and scope}
+Littlewood's conjecture asks whether $\liminf_{q\to\infty}P_z(q)=0$
+for every real pair. Einsiedler, Katok and Lindenstrauss~\cite{EKL}
+proved that the exceptional set has Hausdorff dimension zero.
+For quantitative results at fixed thresholds, see Usuki
+\cite[Theorem~1.8]{U1} and \cite[Theorems~1.4, 1.6 and 1.7]{U2}.
+In particular, the lower count in \cite[Corollary~1.5]{U2} has order
+$(\log N)^2/(\log\log N)^2$ for sufficiently small fixed thresholds
+outside a set of dimension zero. We keep track of the fraction at the
+scale $2\eps(\log N)^2$ as the allowed exceptional dimension varies.
+
+For almost every pair we obtain $L(z)=1$ by a first moment argument.
+We do not know whether the moving-partner constant can be raised to one
+or whether the interior dimension bounds are optimal. The exceptional
+sets may contain individual parameters. Theorem~\ref{thm:main} leaves
+the universal conjecture open.
+
+The construction of $\psi$ gives no specified logarithmic rate of decay.
+For an explicit range of smaller thresholds, Theorem~\ref{thm:cf}
+gives a separate estimate. For almost every $\alpha$, uniformly in
+$\beta$, it yields at least $(4.9-o(1))\eps\log N$ hits when
+$\eps\to0$ and $\eps\log N/\log\log\log N\to\infty$. This estimate
+has one fewer power of $\log N$.
+
+\subsection{Outline of the proof}
+Fix the denominator scale $2^m$ and vary the two error scales while
+keeping their product fixed. The resulting diagonal segment has two
+endpoints, each of which constrains a different column of an integral
+basis change. A small count forces separation of the possible columns.
+Using the same lifts at the two endpoints then recovers both parameter
+prefixes of length $\fl{2m}$ up to polynomial multiplicity.
+
+We bound the entropy of these prefixes by the cost of describing
+the segment. The expanding matrix entries contribute four bits per
+unit time. Measure rigidity and Siegel's mean value theorem turn
+the average cost into a bound by the normalized count. Integrating
+over $m$ gives the pair estimate. For the projection to the first
+axis we use two further directions on disjoint parts of the time
+triangle. The three estimates refer to the same law on pairs, so we
+can eliminate the excess of joint entropy over the first-coordinate
+lower bound. We pass to Hausdorff measure by choosing this law on a
+finite tree of dyadic cells. Finally, rational approximations to the
+cost inequalities give the common threshold range.
+
+\section{Lattices and small counts}\label{sec:geometry}
+
+By periodicity we may take $z\in[0,1)^2$.
+Identify $X=\SL_3(\R)/\SL_3(\Z)$ with the space of unimodular
+lattices, and denote its invariant probability by $m_X$. Write
+\[
+ \begin{gathered}
+ \tau(z)=I+\alpha E_{21}+\beta E_{31},\qquad x_z=\tau(z)\Z^3,\\
+ a(s,t)=\diag(2^{-s-t},2^s,2^t),\qquad
+ \Delta_n=\{(s,t):s,t\ge0,\ s+t\le n\}.
+ \end{gathered}
+\]
+The $E_{ij}$ are matrix units. The matrices $a(s,t)$ for real $s,t$
+form the full positive diagonal group $A$ of determinant one.
+Conjugation by $a(s,t)$ multiplies the two shear coordinates by $2^u$
+and $2^v$, where $u=2s+t$ and $v=s+2t$. Write $\ell=\log 2$,
+let $l(x)$ be the shortest nonzero vector length in the sup norm,
+and use $|\cdot|_\infty$ for the entrywise maximum norm of a matrix.
+
+\subsection{Parameters at a fixed scale}
+Throughout the finite estimates take integers $b\ge4$, $H\ge2^{b+30}$
+and $n\ge H^8$. Put $\eta=2^{-b}$ and fix
+$\eps\in[\eta,\eta^{-1}]\cap\Q$. Let $\nu$ be a finitely supported
+probability on parameters with $R_\eps(2^n,z)\le1$ on its support.
+We use the abbreviations
+\[
+ \lambda=\E_\nu R_\eps(2^n,z),\qquad
+ \langle f\rangle=\frac2{n^2}\int_{\Delta_n}
+       \E_\nu f(a(s,t)x_z)\,ds\,dt.
+\]
+For each point of the support $C=C_\eps(2^n,z)\le2\eps(n\ell)^2$.
+Define
+\[
+ K=4\cdot2^b n^2,\qquad B=2^{2b+10},\qquad
+ \rho=2^{-b-3},\qquad \delta=\rho/B .
+\]
+
+\begin{lemma}\label{lem:space}
+For every $z$ in the support, $l(a(s,t)x_z)\ge1/K$ throughout
+$\Delta_n$. Moreover, for $Q\le2^n/K$ and every integer $1\le j\le Q$,
+\begin{equation}\label{eq:spacing}
+ \min\{\nn{j\alpha},\nn{j\beta}\}>\frac{\eta}{K^2Q}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A nonzero vector shorter than $1/K$ has, after a change of sign,
+the form $a(s,t)(q,q\alpha-p,q\beta-r)^{\mathsf t}$ with $q>0$,
+since $s,t\ge0$. Thus $q<2^{s+t}/K$ and
+$P_z(kq)<k^3/K^3$ for $k\ge1$.
+If $\eps\ge1/8$, all $K/2$ first multiples count, and
+$K/2>2\eps(n\ell)^2$. For $\eps<1/8$ take
+$\fl{\eps^{1/3}K/2}$ multiples. This number still exceeds
+$2\eps(n\ell)^2$, since $\eps^{1/3}\ge\eps$ and $2^b\ge16$.
+In both cases the denominators are at most $2^n$, a contradiction.
+
+If \eqref{eq:spacing} fails, use the smaller error and bound the
+other error by $1/2$. For $1\le k\le K$ we get $kj\le2^n$ and
+$P_z(kj)\le k^2j\eta/(2K^2Q)\le\eta/2$. This contradicts $C<K$.
+\end{proof}
+
+\begin{lemma}[Time near the cusp]\label{lem:cusp}
+We have $\langle\ind_{\{l<\delta\}}\rangle\le\eta$.
+\end{lemma}
+\begin{proof}
+Work first at a fixed $z$ in natural time
+$(s',t')=(\ell s,\ell t)$, and write $L=n\ell$ for the duration of this proof.
+Require
+$s',t',L-s'-t'\ge3\log L$, discarding area at most $9L\log L$.
+For each short vector take $q>0$ and divide $(q,p,r)$ by its gcd.
+The resulting primitive triple still witnesses shortness.
+Only finitely many triples can occur.
+
+For each primitive triple with a nonempty region of visits in the
+trimmed triangle, let $\mathcal A$ be the area of this region. Write
+$x=|q\alpha-p|$, $y=|q\beta-r|$ and
+\[
+ a_0=\min\{L,\log(\delta/x)\},\quad
+ b_0=\min\{L,\log(\delta/y)\},\quad
+ h=a_0+b_0-\log(q/\delta),
+\]
+taking the logarithm to be $+\infty$ at a zero error.
+The nonnegative deficits $a_0-s'$ and $b_0-t'$ sum to at most $h$.
+Consequently $\mathcal A\le\min\{L^2,h^2/2\}$. Also
+\[
+ qxy\le\delta^3\exp(-h),\qquad
+ q\le\delta 2^n L^{-3},\qquad \max\{x,y\}\le\delta L^{-3}.
+\]
+The first inequality follows from the capped logarithms and the other
+two from a single trimmed visit. For every integer
+$1\le k\le\min\{L^3,B\exp(h/3)\}$ we have
+\[
+ kq\le2^n,\qquad P_z(kq)\le k^3qxy\le\rho^3<\eps,\qquad
+ \max\{kx,ky\}\le\delta<1/2.
+\]
+Given the denominator $kq$, the nearest integers to its two products
+with $\alpha,\beta$ recover $kp,kr$. The gcd of the three integers
+recovers $k$. Thus different marked multiples, even on different
+primitive rays, yield distinct denominators.
+
+Since $L\ge B$ and $\max_{h\ge0}(h^2/2)\exp(-h/3)=18\exp(-2)<3$,
+each upper limit on $k$ is at least $B\mathcal A/3$ and at least one.
+Taking the floor leaves at least $B\mathcal A/6$ hits. The area of the union
+of visits is at most $6C/B$ after trimming. Restoring the boundary and
+normalizing, we obtain
+\[
+ \langle\ind_{\{l<\delta\}}\rangle
+ \le\frac{18\log L}{L}+\frac{24\eps}{B}\le\eta .
+ \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Bounded bases]\label{lem:basis}
+If $l(x)\ge r$ and $0<r\le1$, there is a basis matrix for $x$
+of determinant one and norm at most $100r^{-2}$.
+\end{lemma}
+\begin{proof}
+By Minkowski's second theorem for the unit cube, three independent
+vectors have lengths at most $2r^{-2}$. Intersect the lattice with
+the successive real spans of these vectors. At each step the quotient
+by the preceding intersection is infinite cyclic. The new vector
+represents a nonzero multiple of a generator. Divide by that multiple
+and choose a lattice lift of the generator differing from the quotient
+vector by a combination of the earlier basis vectors with coefficients
+in $[-1/2,1/2]$. This gives successive bounds $2r^{-2},3r^{-2},5r^{-2}$.
+A sign change fixes the orientation.
+\end{proof}
+
+\subsection{The counting window}
+For a lattice $x$ put
+\[
+ \begin{aligned}
+ W_\eps&=\{(y,x_1,x_2):y>0,\ 1/4<|x_i|<1/2\ (i=1,2),\
+                              y|x_1x_2|<\eps\},\\
+ S_\eps(x)&=\frac{\#(x\cap W_\eps)}{4\eps\ell^2}.
+ \end{aligned}
+\]
+The four sign choices and two integrals of $du/u$ over $(1/4,1/2)$
+give volume $4\eps\ell^2$. Siegel's mean value theorem~\cite{Siegel}
+for all nonzero vectors therefore gives $\int S_\eps\,dm_X=1$.
+
+Set $\Delta'=\Delta_{n-b-5}$. In this triangle a window hit has
+$0<q<16\eps\,2^{n-b-5}\le2^n$, and both nearest integers are unique.
+For each $q$ with nonzero errors the two time intervals for its scaled
+errors each have length at most one. A zero error precludes entry into
+the window. Every hit satisfies $P_z(q)<\eps$, so
+\begin{equation}\label{eq:window}
+ \frac2{n^2}\int_{\Delta'}\E_\nu S_\eps(a(s,t)x_z)\,ds\,dt
+ \le\frac{\E_\nu C_\eps(2^n,z)}{2\eps(n\ell)^2}=\lambda .
+\end{equation}
+
+\section{Recovering both prefixes from one segment}\label{sec:endpoints}
+
+On $s+t=m$ the motion from $s=0$ to $s=m$ is left multiplication by
+$D^s$, where $D=\diag(1,2,1/2)$. We call this the angular direction.
+For $i,j\ge0$ integral, the dyadic prefixes are
+\[
+ X_i=\fl{2^i\alpha},\qquad Y_j=\fl{2^j\beta}.
+\]
+These conventions fix the cells at dyadic boundary points.
+
+\begin{lemma}[Two endpoints]\label{lem:ends}
+Let $0\le m\le n-\log_2 K$, $Q=2^m$ and $0<r\le1/100$.
+Take a parameter $z_*=(\alpha_*,\beta_*)$ satisfying
+\eqref{eq:spacing} at $Q$. Consider all $z$ for which there is one
+$\gamma\in\SL_3(\Z)$ such that, writing
+$h=\tau(z_*)\gamma\tau(z)^{-1}$, we have
+\begin{equation}\label{eq:ends}
+ \left|a(s,m-s)h\,a(s,m-s)^{-1}-I\right|_\infty\le r
+ \qquad(s=0,m).
+\end{equation}
+The number of distinct pairs $(X_{\fl{2m}},Y_{\fl{2m}})$ is at most
+\begin{equation}\label{eq:ambiguity}
+ 16(1+2K^2/\eta)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $j=\gamma_{12}$ and $k=\gamma_{13}$. Right multiplication by
+$\tau(z)^{-1}$ leaves the last two columns unchanged. Reading these
+columns at the two endpoints gives
+\[
+ \begin{gathered}
+ |j|,|k|\le rQ,\qquad
+ |\gamma_{32}+j\beta_*|,\ |\gamma_{23}+k\alpha_*|\le r/Q,\\
+ |\gamma_{22}+j\alpha_*-1|,\ |\gamma_{33}+k\beta_*-1|\le r .
+ \end{gathered}
+\]
+Two distinct candidates for $j$ differ in absolute value by at most
+$2rQ\le Q$. By \eqref{eq:spacing} their phases modulo one against
+$\beta_*$ are separated by more than $\eta/(K^2 Q)$. These phases
+lie in an arc of length $2r/Q$, so there are at most
+$1+2rK^2/\eta$ choices. The same argument bounds $k$ using $\alpha_*$.
+The other integer entries of these two columns are now unique.
+
+Fix the columns and one completion to an integral basis. In this basis
+the first coordinate of any other completing column is one, by the
+determinant. Thus all completions differ by integral combinations of
+the last two columns. Let $M$ be the fixed lower right $2$ by $2$
+block of $h$. Its inverse has maximum row sum at most
+$(1-2r)^{-1}<2$. The bottom two entries of the first column of $h$
+are the corresponding entries of $\tau(z_*)\gamma$ minus $Mz$,
+viewing $z$ as a column. By \eqref{eq:ends} each is bounded by
+$r/Q^2$ in absolute value. A change of completion changes the first
+term by $M$ times an integral vector. It follows that parameters for
+these columns differ modulo $\Z^2$ by at most $4r/Q^2$ in sup norm.
+A box about any one of them with side $8r/Q^2<2^{-\fl{2m}}$ meets
+at most two cells on either circle. Allowing for wraparound gives
+the stated bound with room to spare.
+\end{proof}
+
+\begin{remark}
+Spacing is essential. Let $p\ge5$ be prime, $Q=128p^2$, $m=\log_2 Q$
+and $z_*=(1/p,0)$. For $2\le t\le p$ set $j=tp$. Since
+$\gcd(1-t,j)=1$, choose integers $a,c$ with $a(1-t)-cj=1$.
+Adding multiples of $(j,1-t)$ to $(a,c)$ allows us to take
+$x=a/p+c\in[0,1)$. For $z=(x,0)$ one has
+\[
+ \tau(z_*)\begin{pmatrix}a&j&0\\c&1-t&0\\0&0&1\end{pmatrix}
+ \tau(z)^{-1}=I+jE_{12}.
+\]
+The error after conjugation is $j2^{-s}/Q\le1/128$ along the whole
+segment. The residues $a\bmod p$ are the distinct inverses of
+$1-t\bmod p$. Hence there are $p-1$ different prefixes, of order
+$2^{m/2}$. Every denominator counts for these pairs since $\beta=0$.
+\end{remark}
+
+\section{Entropy of finite observations}\label{sec:rules}
+
+We use three diagonal maps. In the table $a$ is the number of bits
+allowed per step when no observations are used. The two local directions
+are named for the sections along which we integrate in
+Section~\ref{sec:profiles}.
+\begin{center}
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Direction & Map $T$ & Change of variables & $a$\\
+\midrule
+Angular & $D$ & $(s,t)\mapsto(s+1,t-1)$ & 4\\
+Horizontal & $\diag(1/2,4,1/2)$ & $(u,v)\mapsto(u+3,v)$ & 3\\
+Diagonal & $\diag(1/4,2,2)$ & $(u,v)\mapsto(u+3,v+3)$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $X^*=X\cup\{\infty\}$ for the one-point compactification.
+Every $T$ fixes $\infty$. A rule consists of a rational radius
+$0<r\le1/100$, a finite alphabet with one exceptional symbol, and
+continuous probabilities $p_i$ on $X^*$ for the symbols. Each ordinary
+symbol has compact support in $X$ and must satisfy the implication
+\[
+ p_i(x)p_i(hx)>0,\quad |h-I|_\infty\le r
+ \quad\Longrightarrow\quad |h-I|_\infty\le r/16
+ \qquad(h\in\SL_3(\R)).
+\]
+Section~\ref{sec:charts} constructs these rules using rational data.
+
+Given $x$, draw letters independently at $T^j x$ for $0\le j<k$,
+where $k\ge1024/\eta$ is an integer. Let $B(w)$ count the exceptional
+letters in a word $w$. Assign a nonnegative integral length $l_w$
+to every word, with $\sum_w2^{-l_w}\le1$. Define the continuous cost
+\begin{equation}\label{eq:cost}
+ f(x)=\frac{1}{ak}\E_{w\mid x}
+       \big[1+\min\{ak+100,\ l_w+100B(w)\}\big].
+\end{equation}
+It obeys $0\le f\le 1+101/(ak)\le1+\eta/4$.
+
+We explain how this bounds entropy in bits. Use one bit to indicate
+whether we describe the block directly or transmit the word, choosing
+the smaller cost in \eqref{eq:cost}. The visible message is either the
+direct tag of length one or the other tag with a word of total length
+$1+l_w$. These lengths satisfy Kraft's inequality. Thus the entropy
+of the message, also conditional on initial data, is at most its mean
+length. Subadditivity sums this bound over blocks. Given the initial
+data and the visible messages, we will bound the number of remaining
+possibilities by successive subdivisions. A direct block uses at most
+$2^{ak+100}$ subdivisions and a word uses at most $2^{100B(w)}$.
+The entropy of the output conditional on the messages is bounded by
+the logarithm of the resulting number of possibilities, with initial
+and terminal factors as specified below. The chain rule therefore
+charges at most $akf$ in expectation per block, in addition to those
+factors. This argument allows random words, since the subdivision
+bound holds for the entire set of parameters compatible with each
+visible message.
+
+\subsection{Subdivision along the angular direction}
+
+\begin{lemma}\label{lem:packing}
+Suppose a finite set of lifts $g\in\SL_3(\R)$ satisfies
+$|g'g^{-1}-I|_\infty\le r$ for every ordered pair. For $k>0$ it can
+be partitioned into at most $2^{4k+90}$ groups within each of which
+\begin{equation}\label{eq:packing}
+ |D^j g'g^{-1}D^{-j}-I|_\infty\le r\qquad(0\le j\le k)
+\end{equation}
+for every real $j$.
+\end{lemma}
+\begin{proof}
+Right translation by the inverse of one member leaves relative matrices
+unchanged and puts all members within $r$ of $I$. Let $E$ consist of
+matrices $h$ satisfying $|D^jhD^{-j}-I|_\infty\le r/16$ throughout
+the interval. Choose a maximal disjoint family of translates $Eg$
+with centers in the set. Every member belongs to $E^{-1}Eg$ for some
+chosen center. Assign it to one such center. The relative matrix of
+two members assigned to the same center is a product of four factors
+from $E$ or $E^{-1}$. After conjugation, each factor before inversion
+has maximum row-sum error at most $3r/16$. The geometric series for
+the inverse and the product bound give total error at most
+$(1-3r/16)^{-4}-1<r$.
+
+All disjoint translates lie in $|g-I|_\infty\le2r$. In this box
+eliminate the $(3,3)$ entry using the determinant. Haar measure in the
+eight free entries has density proportional to the reciprocal of the
+absolute upper left $2$ by $2$ minor. Indeed, slicing ambient matrix
+volume by determinant gives a right invariant measure since right
+multiplication preserves both quantities. The density, up to that
+common factor, lies between $1/2$ and $2$.
+
+For a lower volume bound on $E$, let the eight entries vary about
+their identity values by at most $z_0=r/1024$, reducing the widths
+in positions $(2,1),(1,3),(2,3)$ by factors $2^{-k},2^{-k},2^{-2k}$,
+respectively. Expansion of the determinant bounds the error of the
+solved entry by
+\[
+ \frac{2z_0+4z_0^2+4z_0^3}{1-2z_0}<10z_0 .
+\]
+The three indicated positions are precisely the expanding ones.
+Monotonicity of the conjugating factors gives the defining inequalities
+of $E$ at all times. The volume ratio is at most
+$4(2048)^8\,2^{4k}=2^{4k+90}$.
+\end{proof}
+
+\subsection{Following the same lifts}
+
+Let $\Ent(i,j)$ denote the Shannon entropy of $(X_i,Y_j)$ under $\nu$,
+in bits. For an angular rule with $k,1/r\le H$ and
+$0\le m\le n-\log_2 K$ we claim that
+\begin{equation}\label{eq:angularblock}
+ \begin{split}
+ \Ent(\fl{2m},\fl{2m})\le{}&
+ 4\int_0^m\E_\nu f(a(s,m-s)x_z)\,ds\\
+ &+2000(H+\log_2 n).
+ \end{split}
+\end{equation}
+
+For each parameter in the support choose one lift
+$g_z=a(0,m)\tau(z)\gamma_z$ with $\gamma_z\in\SL_3(\Z)$ and
+$|g_z|_\infty\le A_0=100K^2$, using Lemmas~\ref{lem:space}
+and~\ref{lem:basis}. Group lifts by a grid of step
+$r/(100A_0^2)$ in each entry. Inverse entries are cofactors bounded
+by $2A_0^2$, so all relative errors within a group are at most $r$.
+Recording this group takes at most
+$1+9\log_2(2+200 A_0^3/r)$ bits.
+
+Follow the lifts by left multiplication by $D^s$. A direct block uses
+Lemma~\ref{lem:packing}. For a transmitted word, an ordinary letter
+restricts the current relative errors to $r/16$, and conjugation over
+one step expands by at most four. At an exceptional letter, apply
+Lemma~\ref{lem:packing} for a single step. Its $2^{94}$ groups fit
+within the allowance of $100$ bits. All subdivisions preserve earlier
+bounds. In particular, for a representative $z_*$ of a final group,
+\[
+ (D^s g_{z_*})(D^s g_z)^{-1}
+ =a(s,m-s)\tau(z_*)\,(\gamma_{z_*}\gamma_z^{-1})\,
+        \tau(z)^{-1}a(s,m-s)^{-1}.
+\]
+The integral matrix in parentheses is independent of $s$.
+Lemma~\ref{lem:space} applies to $z_*$, so Lemma~\ref{lem:ends}
+bounds the remaining prefix choices by \eqref{eq:ambiguity}.
+
+To average over starting points, fix an offset $\xi\in[0,k)$ and
+use all complete blocks starting at $\xi+jk$, $j\ge0$. Describe the
+initial and terminal fragments directly. Even if there is no complete
+block, at most two fragments of length at most $k$ suffice, at cost
+at most $8k+200$ bits. Apply the entropy bound for each fixed offset,
+then average uniformly in $\xi$. Complete starts have density $1/k$
+on $[0,m-k]$ when $m\ge k$. Integrating $4kf$ at these starts
+and enlarging to $[0,m]$ gives the integral in \eqref{eq:angularblock}.
+The initial grid, the fragments and the logarithm of
+\eqref{eq:ambiguity} together fit the error there, using
+$\log_2 K\le4\log_2 n$. Only the numerical inequalities are averaged,
+so no measurable selection of groupings is needed.
+
+\subsection{Local increments of prefix entropy}
+
+For either local direction put $R=\cl{\log_2(2/r)}$, $J=3k$ and
+\[
+ i=\fl{u}+R,\qquad j=\fl{v}+R,\qquad x=a(s,t)x_z .
+\]
+For $(s,t)\in\Delta_n$ we have
+\begin{equation}\label{eq:localblock}
+ \begin{aligned}
+ \Ent(i+J,j)-\Ent(i,j)&\le J\,\E_\nu f(x)+6
+                  &&\text{(horizontal)},\\
+ \Ent(i+J,j+J)-\Ent(i,j)&\le 2J\,\E_\nu f(x)+6
+                  &&\text{(diagonal)} .
+ \end{aligned}
+\end{equation}
+Indeed, condition on the original prefixes. Relative matrices are
+shears with scaled differences bounded by $2^{u-i},2^{v-j}<2^{1-R}\le r$.
+The direct option transmits the additional prefix bits. For a word,
+an ordinary letter reduces the two bounds to $r/16$, enough for the
+next expansion by eight. At an exceptional letter split the range of
+each expanding coordinate into eight intervals of length at most $r/8$
+before expanding. This costs at most six bits. At the end, the diameter
+of each expanding coordinate in units of the final cell is bounded by
+$r2^R\le4$, hence at most six cells per coordinate suffice. Allow six
+final bits for their indices. The left sides of \eqref{eq:localblock}
+are conditional entropies because the prefixes are nested. The chart
+condition holds on all of $X$, even when the iterates leave the time
+triangle.
+
+\section{From measure rigidity to pointwise inequalities}\label{sec:cert}
+
+The cost of a single rule need not be small on every orbit. We seek
+a finite convex combination $F$ of costs in one direction and a sum
+of continuous coboundaries
+\[
+ V(x)=\sum_i c_i\big(g_i(A_i x)-g_i(x)\big).
+\]
+The weights and $c_i$ are rational, $A_i\in A$ has rational entries,
+and $g_i:X^*\to[0,1]$ is a finite product of the chart functions
+specified in Section~\ref{sec:charts}. Extend $S_\eps$ and $l$ by
+zero at $\infty$. A certificate is such a choice satisfying
+\begin{equation}\label{eq:cert}
+ F(x)-V(x)<S_\eps(x)+\ind_{\{l(x)<\delta\}}+\eta
+ \qquad(x\in X^*).
+\end{equation}
+The cusp indicator charges the point at infinity. Keeping this point
+in the inequality allows us to integrate over complete regions of
+time without restricting the coboundaries to a compact subset.
+
+\begin{proposition}\label{prop:exist}
+For each $b,\eps$ as in Section~\ref{sec:geometry} and each of the
+three directions, a certificate exists.
+\end{proposition}
+
+\begin{proof}
+We first construct a strict integrated inequality for each probability
+$\mu$ on $X^*$. We use two properties of the countable family in
+Section~\ref{sec:charts}. Its chart products together with constants
+span a dense subspace of $C(X^*)$, and its continuous probabilities
+approximate finite partitions by small charts with null boundaries.
+
+Suppose first that $\mu$ is $A$-invariant. By ergodic decomposition
+and the prime-dimensional rigidity theorem of Einsiedler, Katok and
+Lindenstrauss~\cite[Theorem~1.3 and Corollary~1.4]{EKL},
+\[
+ \mu=\theta m_X+\omega\delta_\infty+(1-\theta-\omega)\sigma ,
+\]
+where the last component, if present, is a probability on $X$ of zero
+entropy for $T$. Indeed, any $A$-ergodic probability on $X$ having
+positive entropy for a diagonal element is $m_X$. All remaining
+components on $X$ have zero entropy for the chosen $T$, including
+when it has repeated eigenvalues. Entropy integrates over the invariant
+decomposition. Ergodicity under $T$ itself is unnecessary.
+
+For this $\sigma$ the infimum of $\int f\,d\sigma$ over rules is zero.
+Cover a compact set of arbitrarily large $\sigma$-measure by small
+open charts with $\sigma$-null boundaries and a common admissible
+radius. Assign points to the first chart containing them, with the
+complement exceptional. For this fixed finite partition the entropy
+of the length-$k$ word law $p$ is $o(k)$. Assign length
+$\cl{-\log_2 p_w}+1$ to a positive-probability word. This uses at most
+half the Kraft sum, leaving room for finite lengths on all zero-probability
+words. The mean length is at most the word entropy plus two.
+The mean exceptional count is $k$ times the exceptional mass by
+invariance. In \eqref{eq:cost} use the word option, first making that
+mass small and then taking $k$ large. With this $k$ and the lengths
+fixed, approximate the partition by the continuous rules. Their
+integrated word probabilities converge to the desired ones, which
+proves the infimum assertion.
+
+On the other two components the direct cost bound is $1+\eta/4$.
+Using the Haar mean of $S_\eps$ and the cusp indicator at $\infty$,
+we obtain a rule with
+\begin{equation}\label{eq:average}
+ \int f\,d\mu<
+ \int\big(S_\eps+\ind_{\{l<\delta\}}\big)\,d\mu+\eta/2 .
+\end{equation}
+This also holds when the zero-entropy component is absent.
+
+If $\mu$ fails to be invariant, some rational diagonal and some chart
+product detect this failure. Indeed, the rational diagonals are dense
+in $A$, and one can approximate a continuous test by a linear
+combination of chart products and a constant. Choose any rule and
+subtract a sufficiently large signed rational multiple of the detected
+difference. This gives \eqref{eq:average} with $f-V$ on the left.
+
+It remains to obtain one choice valid for all probabilities. Put
+$U=S_\eps+\ind_{\{l<\delta\}}$. This is nonnegative and lower
+semicontinuous. Window membership is open for each of finitely many
+chosen vectors in local coordinates, and $l$ tends to zero at
+infinity by Lemma~\ref{lem:basis}. On the compact metrizable space
+$X^*$, $U$ is an increasing limit of bounded continuous minorants.
+For each $\mu$ replace $U$ in the strict inequality by one such
+minorant, even if the original integral is infinite. The inequality
+persists on an open neighborhood in the space of probabilities.
+Compactness gives a finite subcover. Taking the maximum gives one
+continuous minorant $u_0$ valid for the entire subcover.
+
+Map each probability to the vector of integrals of the finitely many
+functions $f_i-V_i-u_0-\eta/2$. The image is compact and convex and
+misses the closed nonnegative orthant. Strict separation gives a
+linear functional strictly negative on the image with nonnegative
+coefficients, since the orthant is unbounded in each positive direction.
+Normalize the coefficients to sum to one and approximate them by
+rational convex weights. Compactness preserves strict negativity
+under a sufficiently small perturbation. Evaluating at point masses
+gives \eqref{eq:cert} with the required rational data.
+\end{proof}
+
+\subsection{Averaging over regions of time}
+Suppose the certificates for the directions in use satisfy
+\begin{equation}\label{eq:height}
+ k,\ 1/r\le H,\qquad \sum_i|c_i|\le H,\qquad
+ A_i=a(s_i,t_i),\quad |s_i|,|t_i|\le H .
+\end{equation}
+Take either the full triangle with one direction, or the two polygons
+with disjoint interiors used below, each with its own direction.
+Writing these regions as $P$ and the associated cost mixtures as
+$F_P$, we obtain
+\begin{equation}\label{eq:regions}
+ \frac2{n^2}\sum_P\int_P \E_\nu F_P(a(s,t)x_z)\,ds\,dt
+ \le\lambda+4\eta .
+\end{equation}
+To see this, first intersect with $\Delta'$. Translating each resulting
+polygon by $(s_i,t_i)$ changes it by symmetric difference of area
+at most $500Hn$. Indeed, each polygon has at most eight sides in
+$[0,n]^2$, and the difference is contained in strips of width $2H$
+about its boundary. Since $0\le g_i\le1$, the normalized coboundary
+contribution per polygon is at most $1000H^2/n$. Integrate
+\eqref{eq:cert} and apply \eqref{eq:window} and Lemma~\ref{lem:cusp}
+once each over the disjoint union. The discarded strip has normalized
+area at most $2(b+5)/n$, where we use $F_P\le1+\eta/4$. This gives
+\eqref{eq:regions}, since
+$2000H^2/n+4(b+5)/n\le2\eta$.
+
+\section{Three directions and one entropy profile}\label{sec:profiles}
+
+For the same law $\nu$ in every direction put
+\[
+ G(x,y)=n^{-1}\Ent(\fl{nx},\fl{ny}),\qquad h(x)=G(x,x)
+ \qquad(x,y\ge0).
+\]
+Both arguments enter monotonically, and increasing either by $t\ge0$
+raises $G$ by at most $t+1/n$. We keep these step functions throughout
+the integration.
+
+\subsection{The angular estimate}
+Average \eqref{eq:angularblock} over the certificate weights,
+integrate in $m$ and divide by $2n^2$. Bound the entropy on the missing
+interval of length $\log_2 K$ by $4n$. The total extra cost is at most
+\[
+ \frac{1000(H+\log_2 n)+2\log_2 K}{n}<\eta .
+\]
+Since $ds\,dm=ds\,dt$ under $m=s+t$, \eqref{eq:regions} applies to
+the full triangle. Substituting $x=2m/n$ in the entropy integral gives
+\begin{equation}\label{eq:angular}
+ \lambda+5\eta\ \ge\ \frac14\int_0^2 h(x)\,dx .
+\end{equation}
+In particular $h(x)\ge dx-\epsilon_0$ on $[0,2]$ implies
+$\lambda\ge d/2-5\eta-\epsilon_0/2$.
+
+\subsection{Two families of sections}
+In the variables $x=u/n,\ y=v/n$, the time triangle has the form
+\[
+ \mathcal Q=\{(x,y):x,y\ge0,\ x/2\le y\le2x,\ x+y\le3\},
+ \qquad \frac2{n^2}\,ds\,dt=\frac23\,dx\,dy .
+\]
+Indeed, $(s,t)=n(2x-y,2y-x)/3$. Use the horizontal direction on
+$x\ge y$ and the diagonal direction on $0\le w=y-x\le3/5$.
+The corresponding sections are
+\[
+ \begin{aligned}
+ y\le x\le U(y)&=\min\{2y,3-y\}, &&0\le y\le3/2,\\
+ w\le x\le V_0(w)&=(3-w)/2, &&0\le w\le3/5 .
+ \end{aligned}
+\]
+The two regions have disjoint interiors. Applying \eqref{eq:localblock}
+and \eqref{eq:regions} yields
+\begin{equation}\label{eq:sections}
+ \begin{split}
+ \lambda+6\eta\ \ge\ \frac23\bigg(&
+  \int_0^{3/2}\big[G(U(y),y)-h(y)\big]\,dy\\
+ &+\frac12\int_0^{3/5}
+     \big[G(V_0(w),V_0(w)+w)-G(w,2w)\big]\,dw\bigg).
+ \end{split}
+\end{equation}
+
+For the error estimate, shift both arguments of $G$ by $R/n$ for
+each rule. On a section take the forward difference of the shifted
+profile with step $t_0=J/n$. Divide by $t_0$ horizontally and by
+$2t_0$ diagonally, as the second direction adds bits in both
+coordinates. Since $J,R$ are integers, \eqref{eq:localblock} bounds
+the result by the expected cost plus $6/J$. For an interval $[a,b]$,
+\[
+ \int_a^b\frac{g(x+t_0)-g(x)}{t_0}\,dx
+ =\frac1{t_0}\left(\int_b^{b+t_0}g(x)\,dx-\int_a^{a+t_0}g(x)\,dx\right).
+\]
+This holds even on sections shorter than $t_0$. Each endpoint average
+differs from the unshifted endpoint value by at most $2(J+R+1)/n$.
+The change from $(x,y)$ to $(x,w)$ has unit Jacobian. The resulting
+error beyond \eqref{eq:regions} is bounded by
+\[
+ \frac{20(3H+\cl{\log_2(2H)}+1)}{n}+\frac{6}{3\min k}<\eta .
+\]
+This bound is uniform over the rules, so the shifts need not agree
+when we average over the convex weights.
+
+\subsection{The first-coordinate bound}
+Assume now that $G(x,0)\ge dx-\epsilon_0$ on $[0,2]$ and put
+\[
+ T_0=\int_0^2\big(h(x)-dx\big)_+\,dx,\qquad t_+=\max\{t,0\}.
+\]
+Since $h(x)\ge G(x,0)$, the total negative part of $h(x)-dx$ is at
+most $2\epsilon_0$. Equation~\eqref{eq:angular} gives
+\begin{equation}\label{eq:excessplus}
+ \lambda+5\eta+\epsilon_0/2\ \ge\ d/2+T_0/4 .
+\end{equation}
+At each right endpoint of \eqref{eq:sections} the joint entropy is
+at least $d$ times its first argument minus $\epsilon_0$, since that
+argument is at most two. At the second left endpoint use
+$G(w,2w)\le h(2w)$. Direct integration gives
+\[
+ \int_0^{3/2}(U(y)-y)\,dy=\frac34,\qquad
+ \frac12\int_0^{3/5}(V_0(w)-2w)\,dw=\frac9{40}.
+\]
+The positive excess at the two left endpoints contributes at most
+$T_0+T_0/4$ before the factor $2/3$, by the substitution $x=2w$.
+We conclude that
+\begin{equation}\label{eq:excessminus}
+ \lambda+6\eta+2\epsilon_0\ \ge\ \frac{13d}{20}-\frac56T_0 .
+\end{equation}
+The weights $10/13$ and $3/13$ on \eqref{eq:excessplus}
+and \eqref{eq:excessminus} cancel $T_0$ exactly. Thus
+\begin{equation}\label{eq:moving}
+ \lambda\ \ge\ \frac{139d}{260}-6\eta-2\epsilon_0 .
+\end{equation}
+
+This calculation explains the gain over projecting the pair bound.
+Without the error terms the two affine lower bounds meet at $T_0=9d/65$.
+Their maximum has minimum $139d/260$ there. This is a limitation of
+the two inequalities after reduction to a single scalar. It gives no
+example of a small-count set attaining the bound.
+
+\section{From entropy to dyadic covers}\label{sec:trees}
+
+For first coordinates take $c_d=139d/260$ with $0<d\le1$.
+For pairs take $c_d=d/2$ with $0<d\le2$. In either case let
+\[
+ E=\{z\in[0,1)^2:R_\eps(2^n,z)\le c_d-16\eta\}.
+\]
+All dyadic cells are half-open. A cell of level $i$ has side length
+$2^{-i}$ and is charged $2^{-di}$.
+
+\begin{proposition}\label{prop:cover}
+Suppose \eqref{eq:height} holds for the certificates at $b,\eps$.
+For the first-coordinate assertion, the projection of $E$ onto the
+first axis has a cover by intervals of total charge at most $2^{-\eta n}$.
+For the pair assertion, $E$ has a cover by squares with the same bound.
+Both covers use levels between $0$ and $2n$.
+\end{proposition}
+\begin{proof}
+The claim is immediate for the empty event. In the relevant dyadic
+tree give each occupied leaf at depth $2n$ its charge as capacity,
+and each empty leaf zero. At every earlier node take the minimum of
+its charge and the sum of the child capacities. By induction the root
+capacity equals the minimum cover charge.
+
+If this capacity exceeds $2^{-\eta n}$, distribute the entire root
+mass down the tree, respecting the child capacities. The recursion
+makes this possible at every node. Choose one point of $E$ for each
+leaf of positive mass. In the projected tree choose a first coordinate
+in the leaf and one witnessing partner, so the resulting measure is
+still on pairs. After normalization every level-$i$ cell of the relevant
+tree has mass at most $2^{-di+\eta n}$.
+
+The entropy of a finite law is at least minus the logarithm of its
+largest atom. Applying this at $i=\fl{nx}$ gives, for $0\le x\le2$,
+\[
+ G(x,0)\ge dx-\epsilon_0\ \text{ in the projected tree},\qquad
+ h(x)\ge dx-\epsilon_0\ \text{ in the pair tree},
+\]
+where $\epsilon_0=\eta+2/n\le2\eta$. Every witness belongs to $E$,
+so $\lambda\le c_d-16\eta$. This contradicts \eqref{eq:moving} for
+the projection and \eqref{eq:angular} for pairs.
+\end{proof}
+
+\begin{corollary}[One mesh]\label{cor:mesh}
+For $0\le\lambda_0\le1$, let $M$ be the number of level-$2n$ squares
+meeting $\{z\in[0,1)^2:R_\eps(2^n,z)\le\lambda_0\}$. Under the same
+certificate hypotheses,
+\begin{equation}\label{eq:mesh}
+ M\le 2^{4n\sqrt{\lambda_0+6\eta}} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+If $M>0$, choose one witness in each such square with equal probability.
+Then $h(2)=n^{-1}\log_2 M$ and
+$h(x)\ge[h(2)-2(2-x)-2/n]_+$. The integral of this lower bound,
+divided by four, is at least $h(2)^2/16-1/n$ since $h(2)\le4$.
+Apply \eqref{eq:angular} and $1/n\le\eta$.
+\end{proof}
+
+\section{A finite test for the cost inequalities}\label{sec:finite}
+
+We now specify the countable family used in
+Proposition~\ref{prop:exist} and give a rational test for
+\eqref{eq:cert}. The test is independent of $n$.
+
+\subsection{Rational charts}\label{sec:charts}
+For $P\in\SL_3(\Q)$ and rationals $0<a_0<a_1$, write
+$[t]_0^1=\min\{1,\max\{0,t\}\}$ and define
+\[
+ b_{P,a_0,a_1}(x)=
+ \max_{\substack{G\Z^3=x\\ \det G=1}}
+ \left[\frac{a_1-|G-P|_\infty}{a_1-a_0}\right]_0^1,\qquad
+ b_{P,a_0,a_1}(\infty)=0 .
+\]
+Only locally finitely many lifts give positive terms, by proper
+discontinuity of the action of $\SL_3(\Z)$ on the space of bases.
+The support lies in the image of a bounded closed set of determinant-one
+matrices. These chart functions are therefore continuous and compactly
+supported in $X$. Rational determinant-one matrices are dense, as one
+sees by solving for an entry with nonzero cofactor. Thus the charts
+separate points of $X^*$, including $\infty$. By Stone--Weierstrass,
+the real linear span of their finite products and the constants is
+dense in $C(X^*)$.
+
+Use an ordered list $b_1,\ldots,b_t$ of chart functions to define
+\[
+ p_i=b_i\prod_{j<i}(1-b_j),\qquad
+ p_{\mathrm{exc}}=\prod_{j=1}^t(1-b_j).
+\]
+For the entire list require an integer $D_0\ge1$ such that each chart
+satisfies
+\begin{equation}\label{eq:charts}
+ D_0\ge2(1+|P|_\infty+a_1)^2,\qquad
+ r\le\frac{1}{100D_0^2},\qquad a_1\le\frac{r}{100D_0}.
+\end{equation}
+
+Lifts in the chart and their inverses have norms at most $D_0$.
+If an ordinary symbol is possible at $x$ and $hx$, choose lifts
+$G,G'$ in its chart. For $|h-I|_\infty\le r$, the integral matrix
+$G'^{-1}hG$ differs from $I$ by at most $9D_0^2r+6D_0a_1<1$
+entrywise. Hence it equals $I$ and
+$|h-I|_\infty\le6D_0a_1<r/16$, as required.
+
+To cover a compact set, first choose bounded local lifts, then
+$D_0$ large enough for nearby rational centers, then a small rational
+$r$. Use balls about these centers with radii strictly within
+\eqref{eq:charts}. Given $\sigma$ as in Proposition~\ref{prop:exist},
+one may choose radii for which the projected boundaries are
+$\sigma$-null. For each center the distance to a nearest lift has at
+most countably many atoms. Take a finite subcover, assigning each
+point to the first ball containing it. Approximating the chosen radii
+from below and above by rational $a_0,a_1$ gives convergence of the
+continuous probabilities to the partition indicators almost everywhere.
+By invariance this holds simultaneously at any fixed finite list of
+iterates. Bounded convergence gives convergence of the integrated
+word probabilities.
+
+\subsection{Finite data and the basis cube}
+For a given $b,\eps$ and direction, the data at height at most $H$
+consist of the choices in \eqref{eq:cert} and a positive integral
+resolution $J_0\le H$. Bound the absolute numerator and the positive
+denominator of each listed rational, in lowest terms, by $H$.
+Bound the number of rules, the number of coboundaries, the number of
+charts in each list or product, and the integers $D_0,k,l_w$ by $H$.
+The length table lists one entry for each word in lexicographic order.
+Its number of entries is determined by the alphabet and $k$ and need
+not be at most $H$. Only the input data have the height restriction.
+
+Check the requirements on the alphabet, the block size, Kraft's
+inequality, the mixture weights, \eqref{eq:charts} and
+\eqref{eq:height}. The diagonal entries of $A_i$ are rational, so
+the shift bounds can be tested by comparison with powers of two.
+For the coboundaries define $L_0$ to be the ceiling of the maximum of
+$1$, $100\delta^{-2}$ and all the quantities
+\[
+ 3|A^{-1}|_\infty(|P|_\infty+a_1)
+\]
+for charts evaluated at $Ax$ in these terms, including $A=I$.
+If $x$ has no determinant-one basis in $[-L_0,L_0]^9$, then
+$l(x)<\delta$ by Lemma~\ref{lem:basis}. Every coboundary vanishes
+there, since a nonzero chart value at $Ax$ would supply such a basis
+after applying $A^{-1}$. The direct cost bound proves \eqref{eq:cert}
+at these lattices and at $\infty$.
+
+\subsection{Interval comparisons}\label{sec:intervals}
+Subdivide the basis cube into closed subcubes of side $1/J_0$.
+Discard a subcube when interval evaluation of the determinant excludes
+one. On every retained subcube, represent its matrix by $G$ with
+interval entries. Use ordinary rational interval bounds for sums,
+products, absolute values, minima and maxima.
+
+\paragraph{Upper bound for the cost.}
+For a chart evaluated at $Ax$ use the lifts $AG\gamma$ with
+$\gamma\in\SL_3(\Z)$ satisfying
+\[
+ |\gamma|_\infty\le
+ \cl{18L_0^2|A^{-1}|_\infty(|P|_\infty+a_1)} .
+\]
+This includes each observation iterate $A=T^j$. Indeed,
+$\gamma=G^{-1}A^{-1}(AG\gamma)$, and on the determinant-one slice
+the cofactor bound is $|G^{-1}|_\infty\le2L_0^2$. Include zero in
+the maximum defining each chart. Use products of letter probabilities
+for a word and evaluate the full signed expression $F-V$ by intervals.
+Retain its upper endpoint.
+
+\paragraph{Lower bound for the count.}
+Enumerate $0\ne v\in\Z^3$ with
+$|v|_\infty\le\cl{6L_0^2(16\eps+2)}$.
+The same cofactor estimate includes every window hit and every vector
+of length below $\delta$. Let $m_W$ count those $v$ for which the
+intervals of $Gv$ certify all the strict window inequalities.
+Set $m_\delta=1$ if some enumerated vector is certified to have
+all coordinates of absolute value strictly below $\delta$, and set
+$m_\delta=0$ otherwise. Use the lower bound
+\[
+ \frac{m_W}{4\eps\ell_{J_0}^2}+m_\delta,\qquad
+ \ell_{J_0}=\sum_{j=1}^{J_0}\frac{2^{-j}}{j}+2^{-J_0}.
+\]
+The power series for $\log 2$ gives $\ell\le\ell_{J_0}$, since the
+last term bounds the tail. A boundary hit never contributes to a
+strict lower bound.
+
+\paragraph{Decision and completeness.}
+Require the upper endpoint to be strictly below the lower bound
+plus $\eta$ on every retained subcube. A pass implies \eqref{eq:cert}.
+Conversely, fix data satisfying \eqref{eq:cert} and vary the
+resolution. If failures occurred at arbitrarily high resolutions,
+a subsequence of failing subcubes would shrink to a common point in
+the compact cube. Their determinant intervals contain one, so the
+limit has determinant one. All lists of lifts, vectors, iterates and
+words are finite and fixed. Continuous interval operations give
+convergence of the upper endpoints to the true value of $F-V$ at the
+limit. Every strict window hit and every short-vector witness at that
+point is eventually certified throughout the subcube. Since
+$\ell_{J_0}\to\ell$, the lower limit of the computed lower bounds
+is at least the value of $S_\eps+\ind_{\{l<\delta\}}$ there.
+This contradicts \eqref{eq:cert}. Together with
+Proposition~\ref{prop:exist} this proves existence of finite passing
+data for each threshold and direction.
+
+\section{A common range of thresholds}\label{sec:range}
+
+For $b\ge4$ form the rational grid
+\[
+ \mathcal E_b=\{i2^{-2b}:i\in\Z,\ 2^b\le i\le2^{3b}\}.
+\]
+Let $P(b,H)$ hold if $H\ge2^{b+30}$ and, for every $\eps\in\mathcal E_b$
+and each of the three directions, some data of height at most $H$
+pass the test of Section~\ref{sec:finite}. This is a finite predicate,
+monotone in $H$, since previously admissible resolutions remain
+available. For $N\ge2$ set $n=\fl{\log_2 N}$, $H(N)=\fl{n^{1/8}}$ and
+\begin{equation}\label{eq:psi}
+ \begin{aligned}
+ b_N&=\max\big(\{0\}\cup
+     \{b\in\Z:b\ge4,\ 2^{b+30}\le H(N),\ P(b,H(N))\}\big),\\
+ \psi(N)&=2^{-b_N}.
+ \end{aligned}
+\end{equation}
+Set $\psi(1)=1$. For every integer $b\ge4$ put
+\begin{equation}\label{eq:modulus}
+ H_b=\min\{H\ge2^{b+30}:P(b,H)\},\qquad M(b)=2^{H_b^8}.
+\end{equation}
+
+Searching consecutive integer heights terminates, since the grid is
+finite and each test has a passing choice at some height. For
+$N\ge M(b)$ we have $H(N)\ge H_b$ and hence $\psi(N)\le2^{-b}$.
+This proves that \eqref{eq:psi} is nonincreasing and tends to zero,
+with a computable modulus. One may use the running maximum of $M(b)$
+if a nondecreasing modulus is desired. The proof uses qualitative
+measure rigidity for termination and supplies no analytic estimate
+for $H_b$.
+
+\subsection{Completion of the Hausdorff bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The choice $b=b_N$ is constant for $2^n\le N<2^{n+1}$, and eventually
+$b\ge4$. At each such $n$, take $\eta=2^{-b}$ and $H=H(N)$.
+Then $n\ge H^8$ and all the certificates needed by
+Proposition~\ref{prop:cover} are available. Fix $d$ and either of the
+two parameter spaces. Take the covers from that proposition for all
+thresholds of $\mathcal E_b$. Their combined charge is at most
+\[
+ 2^{3b}2^{-\eta n}\le n^{3/8}2^{-n^{7/8}},
+\]
+since $2^b\le n^{1/8}$. The bound is summable and forces the maximum
+diameter to tend to zero. For squares the conversion to diameter
+costs only the constant $2^{d/2}$. Covering the limsup by all covers
+beyond a given index and taking tails proves that its Hausdorff
+$d$-measure is zero.
+
+In the first-coordinate argument the projection precedes the limsup.
+Thus outside the null set, every partner obeys the lower bound at all
+grid points for every sufficiently large $n$. For either assertion,
+round $\eps\in I(N)$ down to the nearest grid point $\eps'$.
+The spacing is $\eta^2$ and $\eps\ge\eta$, so $\eps'/\eps\ge1-\eta$.
+By monotonicity of the numerator in $N$ and $\eps$, for large $n$
+we have
+\[
+ R_\eps(N,z)\ge
+ \frac{\eps'}{\eps}\left(\frac{n\ell}{\log N}\right)^2
+ R_{\eps'}(2^n,z)
+ \ge(1-\eta)\left(\frac{n}{n+1}\right)^2(c_d-16\eta).
+\]
+Let $n\to\infty$ and use $\eta\to0$. Countably many integer translates
+give the assertions on $\R$ and $\R^2$, including the endpoint dimensions.
+\end{proof}
+
+\subsection{The mean count and the possible lower fractions}
+For a uniformly distributed pair in $[0,1)^2$, the two distances at
+a fixed $q$ have joint density four on $[0,1/2]^2$. Integrating up to
+the hyperbola of product $\eps/q$ gives
+\[
+ \Pr\{P_z(q)<\eps\}=
+ \begin{cases}
+  1, &q\le4\eps,\\
+  (4\eps/q)(1+\log(q/(4\eps))), &q>4\eps .
+ \end{cases}
+\]
+Summing over $q$ gives $\E R_\eps(N,z)=1+O_\eps(1/\log N)$ for
+fixed $\eps$. Since $1\in I(N)$, Fatou's lemma and
+Theorem~\ref{thm:main} at $d=2$ give
+\[
+ 1\le\int L\,dz\le\int\liminf_N R_1(N,z)\,dz\le1 .
+\]
+The integrand $L$ is measurable, since at each $N$ the infimum is
+unchanged by restricting to a countable dense subset of the interval
+together with its endpoints, using left continuity in $\eps$.
+Thus $L(z)=1$ almost everywhere. Also $L_1(\alpha)\le L(\alpha,\beta)$
+for every $\beta$, so a lower fraction strictly larger than one cannot
+hold for almost every first coordinate.
+
+\subsection{An obstruction to rapid shrinking}
+Suppose a positive lower endpoint $\varphi(N)$ satisfies
+$\liminf_N\varphi(N)\log N\log\log N=0$. Badziahin~\cite{Bad}
+gives a set $S$ of Hausdorff dimension two on which
+\[
+ \liminf_{q\to\infty}(\log q)(\log\log q)P_z(q)>0 .
+\]
+By periodicity we may take $S\subset[0,1)^2$. No individual product
+can vanish on $S$, since a zero recurs on all multiples. Monotonicity
+of the weight for large $q$ and positivity of the finite initial
+minimum give, for each $z\in S$, some $c_z>0$ with
+\[
+ \min_{1\le q\le N}P_z(q)\ge \frac{c_z}{\log N\log\log N}
+ \qquad\text{for all sufficiently large }N .
+\]
+Hence $C_{\varphi(N)}(N,z)=0$ infinitely often on $S$. Its projection
+to the first axis has dimension one, since the product of a bounded
+set on the line with a unit interval has dimension at most one more
+than that of the set. Indeed each covering interval of length $r$
+gives $O(1/r)$ squares of side $r$. On the projection one fixed
+witnessing partner already suffices. Thus such a lower endpoint
+precludes a positive fraction off an exceptional set of dimension
+strictly below the ambient one in either assertion. This obstruction
+leaves a gap to \eqref{eq:psi}, where $\psi(N)\ge n^{-1/8}$ for $n\ge1$.
+
+\subsection{Computability and the size of the tables}\label{sec:limits}
+Equations~\eqref{eq:psi} and \eqref{eq:modulus} specify algorithms with
+unbounded storage. The routines \texttt{psi} and
+\texttt{log2\_modulus} in the accompanying program are reference
+pseudocode for the nontrivial range. The first possible departure
+from $\psi(N)=1$ requires $\fl{\log_2 N}\ge(2^{34})^8=2^{272}$.
+Already at $b=4$, a rule with one ordinary symbol in addition to the
+exceptional one has at least $2^{16384}$ words, since $k\ge1024/\eta$.
+The program represents a length table by one tuple, which exceeds
+the CPython sequence-length limit of $2^{63}-1$ on a 64-bit build.
+
+For completeness, rules with only the exceptional letter cannot
+bypass this restriction. Let $r_1<r_2<r_3$ be the roots of
+$X^3+X^2-2X-1$. The signs at $-2,-1,0,1,2$ give three real roots,
+the rational-root test gives irreducibility, and the discriminant
+is $49$. The matrix with rows $7^{-1/3}(1,r_i,r_i^2)$ has determinant
+one. For any nonzero vector of its lattice the absolute product of
+its coordinates is at least $1/7$, by the nonzero integral field
+norm. This bound persists along the entire $A$-orbit. At
+$\eps=\eta\le1/16$ both the window and cusp terms vanish there.
+
+If all rules used only the exceptional letter, each would have
+cost $1+101/(ak)>1$. Equation~\eqref{eq:cert} would force
+$V>1-\eta$ everywhere on this orbit. The average of each bounded
+diagonal difference over expanding squares of $(s,t)$ tends to zero
+by translation of the boundary, a contradiction. Thus every successful
+search for the grid must include a table with an ordinary symbol.
+The finite checks described below do not perform such a search.
+
+\section{A logarithmic count for smaller thresholds}\label{sec:cf}
+
+The next result uses continued fractions. Its exceptional set is
+Lebesgue null on the first axis, and its normalization differs from
+that of Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:cf}
+On a single set of first coordinates of full Lebesgue measure, along
+every sequence $N\to\infty$ and $\eps\to0$ satisfying
+$\eps\log N/\log\log\log N\to\infty$, one has
+\begin{equation}\label{eq:cf}
+ \liminf\ \inf_{\beta\in\R}
+ \frac{C_\eps(N,(\alpha,\beta))}{\eps\log N}\ \ge\ \frac{49}{10}.
+\end{equation}
+\end{theorem}
+For example, the same conclusion holds with an additional infimum over
+\[
+ \frac{(\log\log\log N)^2}{\log N}\le\eps\le
+ \frac1{\log\log\log N} .
+\]
+Indeed any sequence chosen in this range satisfies the two threshold
+conditions. The proof gives $9/2$ by hand. Only the refinement to
+$49/10$ uses a finite calculation.
+
+\subsection{Averages of continued-fraction data}
+Let $p_i/q_i$ be the regular continued-fraction convergents of an
+irrational $\alpha\in(0,1)$, with digits $a_i$, $q_{-1}=0$ and
+$q_0=1$. Write $y_i=q_{i-1}/q_i$. For almost every $\alpha$,
+\begin{equation}\label{eq:gauss}
+ \frac{\log q_m}{m}\longrightarrow
+ \Lambda=\frac{\pi^2}{12\log 2},\qquad
+ \frac1m\sum_{i=1}^m(1+y_i)\longrightarrow\frac1{\log 2}.
+\end{equation}
+We recall the proof to specify both averages. The Gauss map
+$T(x)=\{1/x\}$ preserves the density $1/((1+x)\log 2)$ by telescoping
+over its inverse branches. Each depth-$i$ cylinder maps onto $(0,1)$
+up to endpoints, with inverse derivative of absolute value
+$1/(q_i+q_{i-1}x)^2$. Its distortion is at most four. For an invariant
+set of positive measure, take shrinking cylinders at a density point.
+The relative measures of the complements tend to zero, hence the
+images of these complements have measures tending to zero. Invariance
+then forces the set to have full measure. The same derivative formula
+gives
+\[
+ \sum_{j=0}^{m-1}-\log T^j\alpha
+ =\log(q_m+q_{m-1}T^m\alpha).
+\]
+The ergodic theorem and integration of $-\log x$ against the Gauss
+density give the first limit by the alternating reciprocal-square sum.
+
+For the second limit consider the map on the unit square
+\[
+ (x,y)\longmapsto\left(Tx,\frac1{\fl{1/x}+y}\right).
+\]
+Branchwise change of variables gives invariant density
+$(\log 2)^{-1}(1+xy)^{-2}$ with both marginals Gauss. For fixed
+digits the map on the second coordinate after $i$ steps is the
+composition of the inverse branches in reverse digit order. Its image
+has diameter at most $q_i^{-2}$, since reversing the digits preserves
+the continuant (transpose the product of the symmetric digit matrices).
+Thus the Birkhoff average of $1+y$, wherever it exists, has the same
+limit for every initial $y$ at that $x$. By Fubini the limit is a
+function of $x$ alone almost everywhere, invariant under the Gauss
+map and hence constant. Its integral is $1/\log 2$. Taking $y=0$
+initially yields the stated ratios.
+
+\subsection{Large digits with varying cutoffs}
+Under Lebesgue measure, conditional on the first $i$ digits, the
+probability that $a_{i+1}\ge A$ for integral $A\ge1$ is
+\[
+ \pi_i(A)=\frac{1+y_i}{A+y_i}.
+\]
+Indeed integrate the inverse derivative over $(0,1/A)$ and divide by
+its integral over $(0,1)$. Put
+\[
+ Z_m(A)=\sum_{i=1}^m\ind_{\{a_{i+1}\ge A\}},\qquad
+ S_m(A)=\sum_{i=1}^m\pi_i(A)\ge m/A .
+\]
+For $0<\xi<1$ successive conditioning gives
+\[
+ \E\exp\big(-\xi Z_m(A)+(1-\exp(-\xi))S_m(A)\big)\le1 .
+\]
+Indeed the conditional mean of the exponential of the negative
+indicator term is $1-(1-\exp(-\xi))\pi_i(A)$, bounded by the
+exponential of $-(1-\exp(-\xi))\pi_i(A)$. Since
+$1-\exp(-\xi)\ge\xi-\xi^2/2$, it follows that
+\[
+ \Pr\{Z_m(A)\le(1-\xi)S_m(A)\}\le\exp(-\xi^2m/(2A)).
+\]
+
+For fixed rational $r>1$ take $m=\fl{r^j}$, $A=\cl{r^l}$ with
+$j\ge2$ and $l\ge0$ integral. Restrict to
+$m/A\ge10\xi^{-2}\log j$. At index $j$ there are $O_r(j)$ such
+cutoffs, each with failure probability at most $j^{-5}$. By
+Borel--Cantelli the lower bounds hold eventually throughout this grid.
+By \eqref{eq:gauss} and $0\le y_i\le1$,
+$S_m(A)=(1+o(1))m/(A\log 2)$ as both $m,A\to\infty$.
+
+For arbitrary $m,A\to\infty$ with $m/(A\log\log m)\to\infty$, round
+$m$ down and $A$ up to the grid. The rounded pair eventually satisfies
+the test since $\log j=\log\log m+O_r(1)$. Monotonicity of $Z_m(A)$
+gives a lower bound with loss at most a factor $r^2+o(1)$.
+Taking countable sequences $r\downarrow1$ and $\xi\downarrow0$
+gives, on one set of full measure, along all these choices,
+\begin{equation}\label{eq:digits}
+ \liminf\frac{A Z_m(A)}{m}\ \ge\ \frac1{\log 2}.
+\end{equation}
+
+\subsection{Distinct multiples of convergents}
+For $1\le j\le J$ let $c_j(J)$ be the maximum over $x\in[0,1/2]$
+of the $j$th smallest of
+\[
+ k^2\nn{kx},\qquad 1\le k\le J .
+\]
+These continuous order statistics have positive maxima, as is seen
+by evaluating at an irrational $x$. The maxima are nondecreasing in
+$j$, and $c_j(J)\le j^2/2$ by considering the first $j$ multipliers.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cf}]
+Fix $J$. Whenever $a_{i+1}\ge\cl{c_j(J)/\eps}$, at least $j$ of
+the $J$ multiples $kq_i$ are hits for every $\beta$. Indeed, take
+$x=\nn{q_i\beta}$. For any $k$ with
+$k^2\nn{kq_i\beta}\le\eps a_{i+1}$ we have
+\[
+ P_{(\alpha,\beta)}(kq_i)
+ \le k^2 q_i|q_i\alpha-p_i|\,\nn{kq_i\beta}<\eps ,
+\]
+by the strict convergent inequality $q_i|q_i\alpha-p_i|<1/a_{i+1}$.
+For all sufficiently large $i$ the nearest integer to $kq_i\alpha$
+is $kp_i$ for every $k\le J$. Its gcd with $kq_i$ recovers $k$, then
+the strictly increasing denominators recover $i$. There are no
+collisions among these multiples.
+
+Take $m=\fl{(1-\xi)\log N/\Lambda}$ for fixed $0<\xi<1$. By
+\eqref{eq:gauss}, $Jq_m\le N$ eventually. At each $i$ the digit
+conditions are nested in $j$, so the number of hits is at least
+the number of conditions satisfied. Hence, uniformly in $\beta$,
+\[
+ C_\eps(N,(\alpha,\beta))\ge
+ \sum_{j=1}^J Z_m\big(\cl{c_j(J)/\eps}\big)-O_{\alpha,J}(1).
+\]
+For each fixed $j,J$, the cutoff $A=\cl{c_j(J)/\eps}$ tends to
+infinity, and the threshold hypothesis gives
+$m/(A\log\log m)\to\infty$. Apply \eqref{eq:digits}, divide by
+$\eps\log N$ and let $\xi\downarrow0$. Using
+$1/(\Lambda\log 2)=12/\pi^2$ gives the lower bound
+\[
+ \frac{12}{\pi^2}\sum_{j=1}^J\frac1{c_j(J)}
+\]
+for the left side of \eqref{eq:cf}, for every fixed $J$.
+
+To obtain $9/2$ without a numerical calculation, we show that
+$c_j(2j)\le4j^2/9$. For $1\le i\le j$ keep $k=i$ if $i\le j/2$
+or $\nn{ix}\le4/9$. Otherwise take $k=2i$. In the latter case
+$\nn{2ix}\le1/9$, and all replacements exceed $j$. These $j$
+distinct choices have $k^2\nn{kx}\le4j^2/9$. Use $j\le J/2$,
+then let $J\to\infty$ and use $\sum_{j\ge1}j^{-2}=\pi^2/6$.
+
+For the refinement, $c_j(J)\le c_j(96)$ for $j\le96\le J$.
+Use $j^2/2$ for later ranks and again let $J\to\infty$. The resulting
+lower bound satisfies
+\begin{equation}\label{eq:refinement}
+ 4+\frac{12}{\pi^2}\sum_{j=1}^{96}
+       \left(\frac1{c_j(96)}-\frac2{j^2}\right)>\frac{49}{10}.
+\end{equation}
+We verify this last strict inequality below.
+\end{proof}
+
+\subsection{A rational check of the numerical inequality}\label{sec:check}
+Here is a finite calculation for \eqref{eq:refinement} that only needs
+upper bounds on the maxima. Set $M=16384$ and divide $[0,1/2]$ into
+the $8192$ closed cells $[p/M,(p+1)/M]$. For $1\le k\le96$ let
+$a$ be the least nonnegative residue of $kp$ modulo $M$, set $b=a+k$
+and write $d_M(t)=\min_{j\in\Z}|t-jM|$. Compute the integers
+\[
+ v_k(p)=k^2
+ \begin{cases}
+  M/2,&a\le M/2\le b,\\
+  \max\{d_M(a),d_M(b)\},&\text{otherwise}.
+ \end{cases}
+\]
+They give $M$ times the individual maxima on the cell. Indeed, the
+only possible interior maximum is at a half-integer peak of $kx$,
+since $k<M/2$. Sort the $96$ integers in each cell in increasing
+order, allowing ties. For each rank $j$ take the largest entry at
+that rank over the cells and divide by $M$, obtaining $u_j$.
+Coordinatewise majorization survives sorting, so
+$c_j(96)\le u_j\le j^2/2$.
+
+For $s=1,\ldots,6$ define the partial sums
+\[
+ B_s=\sum_{j=16s-15}^{16s}\left(\frac1{u_j}-\frac2{j^2}\right).
+\]
+Integer division after rational summation gives
+\[
+ \big(\fl{10^6 B_s}\big)_{s=1}^6=(681767,55123,6397,392,0,0).
+\]
+All summands are nonnegative. Using $\pi<22/7$, the left side of
+\eqref{eq:refinement} is therefore at least
+\[
+ 4+12\left(\frac7{22}\right)^2\frac{743679}{10^6}>\frac{49}{10}.
+\]
+
+A second check computes the actual maxima. Each function
+$k^2\nn{kx}$ is affine between successive knots $i/(2k)$, with
+slope $(-1)^i k^3$ and intercept
+$-(-1)^i k^2\fl{(i+1)/2}$ on piece $i$. For each pair, traverse
+the common refinement of their knots and include each interior
+crossing. Together with all knots this gives $265660$ distinct rational
+points. Between consecutive candidates the ranks are affine, so it
+suffices to sort the values at each candidate. Using $22/7$ in place
+of $\pi$ gives lower bounds $4.903479097841$ from the unrounded
+cell sums and $4.909965552852$ from the exact maxima, both rounded
+down. Theorem~\ref{thm:main} uses neither calculation.
+
+\section*{Reproducibility}
+The \href{https://github.com/zxcipo753/quantitative-littlewood-counting-linear-hausdorff-bounds}{accompanying repository}
+includes \texttt{verify.py}. It checks both rational calculations
+in Section~\ref{sec:check} and tests finite examples of the lattice,
+entropy and covering arguments. These checks do not establish the
+measure rigidity input or the limiting arguments. The limitations on
+the threshold search are detailed in Section~\ref{sec:limits}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Bad}
+D. Badziahin,
+\emph{On multiplicatively badly approximable numbers},
+Mathematika \textbf{59} (2013), 31--55.
+\href{https://doi.org/10.1112/S0025579312000095}{doi:10.1112/S0025579312000095}.
+
+\bibitem{EKL}
+M. Einsiedler, A. Katok and E. Lindenstrauss,
+\emph{Invariant measures and the set of exceptions to Littlewood's conjecture},
+Ann. of Math. (2) \textbf{164} (2006), 513--560.
+\href{https://doi.org/10.4007/annals.2006.164.513}{doi:10.4007/annals.2006.164.513}.
+
+\bibitem{Siegel}
+C. L. Siegel,
+\emph{A mean value theorem in geometry of numbers},
+Ann. of Math. (2) \textbf{46} (1945), 340--347.
+\href{https://doi.org/10.2307/1969027}{doi:10.2307/1969027}.
+
+\bibitem{U1}
+S. Usuki,
+\href{https://arxiv.org/abs/2207.13462v2}{arXiv:2207.13462v2} (2022),
+Theorem~1.8 on entropy of diagonal orbit averages.
+
+\bibitem{U2}
+S. Usuki,
+\href{https://arxiv.org/abs/2401.05027v2}{arXiv:2401.05027v2} (2024),
+Theorems~1.4, 1.6 and 1.7 and Corollary~1.5 on quantitative
+Littlewood counts.
+\end{thebibliography}
+\end{document}
